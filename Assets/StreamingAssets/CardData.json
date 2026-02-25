@@ -1,0 +1,20 @@
+{
+  "cards": [
+    {
+      "id": 1,
+      "sprite": "apple"
+    },
+    {
+      "id": 2,
+      "sprite": "apple"
+    },
+    {
+      "id": 3,
+      "sprite": "bell"
+    },
+    {
+      "id": 4,
+      "sprite": "bell"
+    }
+  ]
+}
