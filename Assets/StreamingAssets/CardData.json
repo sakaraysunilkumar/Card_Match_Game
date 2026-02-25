@@ -15,6 +15,54 @@
     {
       "id": 4,
       "sprite": "bell"
+    },
+    {
+      "id": 5,
+      "sprite": "pineapple"
+    },
+    {
+      "id": 6,
+      "sprite": "pineapple"
+    },
+    {
+      "id": 7,
+      "sprite": "icecream"
+    },
+    {
+      "id": 8,
+      "sprite": "icecream"
+    },
+    {
+      "id": 9,
+      "sprite": "Joker"
+    },
+    {
+      "id": 10,
+      "sprite": "Joker"
+    },
+    {
+      "id": 11,
+      "sprite": "Barbie"
+    },
+    {
+      "id": 12,
+      "sprite": "Barbie"
+    },
+    {
+      "id": 13,
+      "sprite": "Hat"
+    },
+    {
+      "id": 14,
+      "sprite": "Hat"
+    },
+    {
+      "id": 15,
+      "sprite": "Watch"
+    },
+    {
+      "id": 16,
+      "sprite": "Watch"
     }
   ]
 }

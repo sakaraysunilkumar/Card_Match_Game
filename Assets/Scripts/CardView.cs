@@ -1,5 +1,4 @@
-using System.Collections;
-using System.Collections.Generic;
+﻿
 using UnityEngine;
 using UnityEngine.UI;
 
@@ -9,10 +8,10 @@ using UnityEngine.UI;
 public class CardView : MonoBehaviour
 {
     [SerializeField] private Image frontImage;
-    [SerializeField] private GameObject backObject;
+    [SerializeField] private Image backImage;
     [SerializeField] private Button button;
 
-    private CardModel _model;
+    public CardModel _model;
     private EventManager _eventManager;
 
     /// <summary>
@@ -40,10 +39,13 @@ public class CardView : MonoBehaviour
     /// </summary>
     public void UpdateView()
     {
-        backObject.SetActive(!_model.IsRevealed);
-        frontImage.gameObject.SetActive(_model.IsRevealed);
+        if (backImage != null && frontImage != null)
+        {
+            backImage.gameObject.SetActive(!_model.IsRevealed);
+            frontImage.gameObject.SetActive(_model.IsRevealed);
+        }
 
-        if (_model.IsMatched)
+        if (_model.IsMatched && gameObject != null)
             gameObject.SetActive(false);
     }
 
@@ -52,6 +54,6 @@ public class CardView : MonoBehaviour
     /// </summary>
     private void OnClicked()
     {
-        _eventManager.Publish(new CardSelectedEvent(_model));
+        _eventManager.Publish(new CardSelectedEvent(this));
     }
 }

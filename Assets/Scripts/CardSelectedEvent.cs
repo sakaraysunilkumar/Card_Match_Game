@@ -7,9 +7,9 @@ using UnityEngine;
 /// </summary>
 public class CardSelectedEvent : IEvent
 {
-    public CardModel Card;
+    public CardView Card;
 
-    public CardSelectedEvent(CardModel card)
+    public CardSelectedEvent(CardView card)
     {
         Card = card;
     }

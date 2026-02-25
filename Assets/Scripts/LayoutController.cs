@@ -5,13 +5,14 @@ using UnityEngine.UI;
 /// <summary>
 /// Dynamic layout controller class which will manage size and layout fit based on number of rows and columns
 /// </summary>
-[RequireComponent(typeof (GridLayoutGroup))]
+[RequireComponent(typeof(GridLayoutGroup))]
 public class LayoutController : MonoBehaviour
 {
-     private int rows = 3;
-     private int columns = 4;
-    [SerializeField] private float spacing = 10f;
-    [SerializeField] private float padding = 20f;
+    private int rows = 2;
+    private int columns;
+    private float widthspacing = 25f;
+    private float heightspacing = 25f;
+    private float padding = 30f;
 
     private GridLayoutGroup _grid;
     private RectTransform _rect;
@@ -31,10 +32,10 @@ public class LayoutController : MonoBehaviour
 
     private void Configure()
     {
-        _grid.constraint = GridLayoutGroup.Constraint.FixedColumnCount;
-        _grid.constraintCount = columns;
+        _grid.constraint = GridLayoutGroup.Constraint.FixedRowCount;
+        _grid.constraintCount = rows;
 
-        _grid.spacing = new Vector2(spacing, spacing);
+        _grid.spacing = new Vector2(widthspacing, heightspacing);
         _grid.padding = new RectOffset(
             (int)padding,
             (int)padding,
@@ -47,39 +48,40 @@ public class LayoutController : MonoBehaviour
 
     private void CalculateCellSize()
     {
-        if(_rect != null)
+        if (_rect != null)
         {
 
-        
-        float containerWidth = _rect.rect.width;
-        float containerHeight = _rect.rect.height;
 
-        float totalHorizontalSpacing = spacing * (columns - 1);
-        float totalVerticalSpacing = spacing * (rows - 1);
+            float containerWidth = _rect.rect.width;
+            float containerHeight = _rect.rect.height;
+            if (columns <= 0)
+                return;
+            float totalHorizontalSpacing = widthspacing * (columns - 1);
+            float totalVerticalSpacing = heightspacing * (rows - 1);
 
-        float totalHorizontalPadding = padding * 2;
-        float totalVerticalPadding = padding * 2;
+            float totalHorizontalPadding = padding * 2;
+            float totalVerticalPadding = padding * 2;
 
-        // --- Height constrained ---
-        float availableHeight =
-            containerHeight - totalVerticalSpacing - totalVerticalPadding;
+            // --- Height constrained ---
+            float availableHeight =
+                containerHeight - totalVerticalSpacing - totalVerticalPadding;
 
-        float heightFromHeight = availableHeight / rows;
-        float widthFromHeight = heightFromHeight * WIDTH_HEIGHT_RATIO;
+            float heightFromHeight = availableHeight / rows;
+            float widthFromHeight = heightFromHeight * WIDTH_HEIGHT_RATIO;
 
-        // --- Width constrained ---
-        float availableWidth =
-            containerWidth - totalHorizontalSpacing - totalHorizontalPadding;
+            // --- Width constrained ---
+            float availableWidth =
+                containerWidth - totalHorizontalSpacing - totalHorizontalPadding;
 
-        float widthFromWidth = availableWidth / columns;
-        float heightFromWidth = widthFromWidth / WIDTH_HEIGHT_RATIO;
+            float widthFromWidth = availableWidth / columns;
+            float heightFromWidth = widthFromWidth / WIDTH_HEIGHT_RATIO;
 
-        // --- Choose limiting factor ---
-        float finalHeight = Mathf.Min(heightFromHeight, heightFromWidth);
-        float finalWidth = finalHeight * WIDTH_HEIGHT_RATIO;
+            // --- Choose limiting factor ---
+            float finalHeight = Mathf.Min(heightFromHeight, heightFromWidth);
+            float finalWidth = finalHeight * WIDTH_HEIGHT_RATIO;
 
-        _grid.cellSize = new Vector2(finalWidth, finalHeight);
-            }
+            _grid.cellSize = new Vector2(finalWidth, finalHeight);
+        }
 
     }
 
@@ -91,17 +93,18 @@ public class LayoutController : MonoBehaviour
         if (_grid != null)
         {
             RefreshLayout();
-            
+
         }
     }
 
-    public void Setup(int rows, int columns)
+    public void Setup(int totalCardCount)
     {
-        this.rows = rows;
-        this.columns = columns;
+        rows = 2; // always fixed
 
-        _grid.constraint = GridLayoutGroup.Constraint.FixedColumnCount;
-        _grid.constraintCount = columns;
+        columns = Mathf.CeilToInt((float)totalCardCount / rows);
+
+        _grid.constraint = GridLayoutGroup.Constraint.FixedRowCount;
+        _grid.constraintCount = rows;
 
         RefreshLayout();
     }
